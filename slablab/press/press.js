@@ -18,36 +18,28 @@ const assets = [
     "media/key-art.png"
   ],
   [
-    "screenshots/garage.png",
-    "media/garage.png"
+    "screenshots/lab.png",
+    "media/lab.png"
   ],
   [
-    "screenshots/card-shop.png",
-    "media/card-shop.png"
+    "screenshots/gem-mint-10.png",
+    "media/gem-mint-10.png"
   ],
   [
-    "screenshots/neighborhood.png",
-    "media/neighborhood.png"
+    "screenshots/progression.png",
+    "media/progression.png"
   ],
   [
-    "screenshots/national.png",
-    "media/national.png"
+    "screenshots/binder.png",
+    "media/binder.png"
   ],
   [
-    "screenshots/international.png",
-    "media/international.png"
+    "screenshots/auction.png",
+    "media/auction.png"
   ],
   [
-    "screenshots/grading-fr.png",
-    "media/grading-fr.png"
-  ],
-  [
-    "screenshots/world-network.png",
-    "media/world-network.png"
-  ],
-  [
-    "gameplay/perfect-grade.gif",
-    "media/perfect-grade.gif"
+    "screenshots/authentication.png",
+    "media/authentication.png"
   ]
 ];
 const crcTable = Uint32Array.from({length:256},(_,i)=>{let c=i;for(let k=0;k<8;k++)c=(c&1)?0xedb88320^(c>>>1):c>>>1;return c>>>0;});
@@ -88,14 +80,5 @@ if(button&&status){
       status.textContent='Press kit ready. Check your downloads.';
     }catch(error){status.textContent='Could not prepare the ZIP. Please use the individual download links below and try again.';}
     finally{button.disabled=false;}
-  });
-}
-const play=document.getElementById('play-gif'),gif=document.getElementById('animated-gif');
-if(play&&gif){
-  play.hidden=false;
-  const still=play.previousElementSibling;
-  play.addEventListener('click',()=>{
-    if(gif.hidden){gif.src='media/perfect-grade.gif';gif.hidden=false;still.hidden=true;play.textContent='Stop GIF';}
-    else{gif.hidden=true;gif.removeAttribute('src');still.hidden=false;play.textContent='Play GIF';}
   });
 }
