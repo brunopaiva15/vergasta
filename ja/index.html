@@ -40,7 +40,7 @@
   <link rel="preload" href="../fonts/figtree-400-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../fonts/jersey25-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../fonts/pixelmplus12-japonais.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../styles.css?v=39">
+  <link rel="stylesheet" href="../styles.css?v=40">
   <script src="../brushes.js?v=39" defer></script>
 
   <!--
@@ -185,6 +185,8 @@
     sinon le visiteur voit passer la mauvaise langue.
   -->
   <script src="../lang.js?v=39"></script>
+  <link rel="stylesheet" href="../sortie-trivianations/sortie.css?v=1">
+  <script src="../sortie-trivianations/sortie.js?v=1" defer></script>
 </head>
 <body class="page-accueil">
   <header class="site-header">
@@ -223,6 +225,22 @@
     </section>
 
 
+    <aside class="sortie-tn wrap" aria-labelledby="sortie-tn-titre">
+      <div class="sortie-tn-carte">
+        <div class="sortie-tn-visuel" aria-hidden="true"><div class="sortie-tn-rayons"></div></div>
+        <div class="sortie-tn-hote" aria-hidden="true"><div class="sortie-tn-globe"><img src="../trivianations/mascotte.webp" width="240" height="240" alt=""></div></div>
+        <canvas class="sortie-tn-confettis" aria-hidden="true"></canvas>
+        <div class="sortie-tn-tete">
+          <p class="sortie-tn-pastilles"><span class="sortie-tn-pastille">新作ゲーム</span><span class="sortie-tn-pastille sombre">近日公開</span></p>
+          <h2 id="sortie-tn-titre"><img class="sortie-tn-logo" src="../trivianations/logo.webp" width="720" height="278" alt="Trivia Nations"> <span class="sortie-tn-date">App Storeで近日公開</span></h2>
+        </div>
+        <p class="sortie-tn-corps">私たちが開発したクイズゲームです。世界中のプレイヤーと1対1で対戦し、5問ずつ答えます。正解するたびに、あなたの国が世界ランキングを上がっていきます。iPhoneとiPadで無料、19言語に対応しています。</p>
+        <div class="sortie-tn-actions">
+          <a class="sortie-tn-bouton" href="../trivianations/ja/">Trivia Nationsを見る</a>
+          <ul class="sortie-tn-categories" aria-hidden="true"><li style="--c:#a985ff"></li><li style="--c:#3f95ff"></li><li style="--c:#f08a3c"></li><li style="--c:#ff5c9d"></li><li style="--c:#36cfe0"></li><li style="--c:#a3d93b"></li><li style="--c:#7f86ff"></li></ul>
+        </div>
+      </div>
+    </aside>
     <section class="accroche wrap">
       <div class="opening-body">
         <p>
@@ -241,9 +259,15 @@
         <h2 id="realisations-title">実績</h2>
       </div>
       <div class="slab-body">
-        <p class="projets-legende">現在公開しているプロジェクト。ご覧いただけます。</p>
+        <p class="projets-legende">現在公開しているプロジェクトと、近日公開のTrivia Nations。ご覧いただけます。</p>
         <ul class="projets">
-          <li class="projet" data-projet="yamanote">
+          <li class="projet" data-projet="trivianations">
+            <img class="projet-icone" src="../icone_trivianations.png" width="180" height="180" alt="">
+            <h3 class="projet-nom"><a class="projet-lien" href="../trivianations/ja/">Trivia Nations</a></h3>
+            <p class="projet-genre">iOSゲーム、2026</p>
+            <p class="projet-sorties"><span class="projet-pilule">近日公開</span></p>
+          </li>
+          <li class="projet projet--large" data-projet="yamanote">
             <img class="projet-icone" src="../icone_yamanote.svg" width="512" height="512" alt="">
             <h3 class="projet-nom"><a class="projet-lien" href="https://yamanote-3d.com" target="_blank" rel="noopener noreferrer">Yamanote 3D</a></h3>
             <p class="projet-genre">ゲーム、2026</p>

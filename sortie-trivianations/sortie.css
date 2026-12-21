@@ -1,0 +1,301 @@
+/* --------------------------------------------------------------------------
+   Trivia Nations, bientôt disponible
+
+   Comme la sortie de Slab Lab avant elle, une exception voulue à DESIGN.md :
+   la carte parle la langue du jeu (lib/src/theme/ du dépôt smartestcountry,
+   repris par trivianations/styles.css). Une plaque blanche cerclée d'encre,
+   l'ombre pleine des boutons du jeu, jamais floue ; les rayons de l'icône,
+   aux couleurs des catégories ; Rubik ; le jaune signal pour l'action.
+   Le globe sort de la carte par le haut, comme le pot d'Auxine.
+
+   Tout vient du domaine : la police, le logo et le globe sont ceux de
+   trivianations/. Pour retirer la carte, enlever le bloc `.sortie-tn`, la
+   feuille et le script des pages d'accueil, puis ce dossier.
+   -------------------------------------------------------------------------- */
+
+@font-face {
+  font-family: "Trivia Nations";
+  font-weight: 300 900;
+  font-display: swap;
+  src: url(../trivianations/fonts/Rubik.woff2) format("woff2");
+}
+
+.sortie-tn {
+  --tn-encre: #131417;
+  --tn-papier: #f6f4ee;
+  --tn-plaque: #ffffff;
+  --tn-discret: #6b6c72;
+  --tn-signal: #ffd21f;
+  --tn-signal-bord: #d9a900;
+  --tn-texte: "Trivia Nations", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  /* Le globe dépasse de la carte par le haut : la place se réserve ici. */
+  padding-top: 2.5rem;
+}
+
+.sortie-tn-carte {
+  position: relative;
+  display: grid;
+  grid-template-columns: 13rem minmax(0, 1fr);
+  grid-template-areas:
+    "visuel tete"
+    "visuel corps"
+    "visuel actions";
+  column-gap: 2.5rem;
+  align-items: center;
+  padding: 2rem 2.5rem 2.25rem 2rem;
+  background: var(--tn-plaque);
+  border: 3px solid var(--tn-encre);
+  border-radius: 24px;
+  box-shadow: 0 7px 0 var(--tn-encre);
+  color: var(--tn-encre);
+  font-family: var(--tn-texte);
+}
+
+/* Le visuel : la tuile de l'icône, ses rayons, et le globe qui en sort. */
+.sortie-tn-visuel {
+  grid-area: visuel;
+  position: relative;
+  align-self: center;
+  aspect-ratio: 1;
+  border: 3px solid var(--tn-encre);
+  border-radius: 20px;
+  overflow: hidden;
+  background: #3f95ff;
+}
+
+.sortie-tn-rayons {
+  position: absolute;
+  inset: -40%;
+  background: conic-gradient(from 0deg,
+    #3f95ff 0 30deg, #a985ff 0 60deg, #ff5c9d 0 90deg, #f08a3c 0 120deg,
+    #36cfe0 0 150deg, #a3d93b 0 180deg, #3f95ff 0 210deg, #a985ff 0 240deg,
+    #ff5c9d 0 270deg, #f08a3c 0 300deg, #36cfe0 0 330deg, #a3d93b 0 360deg);
+  animation: sortie-tn-tourne 60s linear infinite;
+}
+
+.sortie-tn-globe {
+  position: absolute;
+  left: 50%;
+  bottom: 50%;
+  width: 11rem;
+  height: 11rem;
+  margin: 0 0 -5.5rem -5.5rem;
+  z-index: 2;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Le globe est dessiné hors de la tuile, au-dessus de la carte : il dépasse
+   par le haut de 4 rem, comme s'il en sortait. */
+.sortie-tn-hote {
+  grid-area: visuel;
+  position: relative;
+  align-self: center;
+  aspect-ratio: 1;
+  pointer-events: none;
+}
+
+/* Le globe sort de la tuile par le haut, comme de l'icône du jeu. */
+.sortie-tn-hote .sortie-tn-globe {
+  bottom: auto;
+  top: -2.75rem;
+  margin: 0 0 0 -5.5rem;
+  pointer-events: auto;
+}
+
+.sortie-tn-globe img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 6px 0 rgba(19, 20, 23, 0.35));
+  transform-origin: 50% 90%;
+}
+
+.sortie-tn-confettis {
+  position: absolute;
+  inset: -5rem 0 0 0;
+  width: 100%;
+  height: calc(100% + 5rem);
+  pointer-events: none;
+  z-index: 3;
+}
+
+.sortie-tn-tete {
+  grid-area: tete;
+}
+
+.sortie-tn-pastilles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0 0 0.9rem;
+}
+
+.sortie-tn-pastille {
+  display: inline-block;
+  padding: 0.28rem 0.75rem;
+  border: 2px solid var(--tn-encre);
+  border-radius: 999px;
+  background: var(--tn-signal);
+  font-weight: 800;
+  font-size: 0.8rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.sortie-tn-pastille.sombre {
+  background: var(--tn-encre);
+  color: var(--tn-plaque);
+}
+
+.sortie-tn h2 {
+  margin: 0;
+  font-family: var(--tn-texte);
+  font-weight: 800;
+  font-size: 1.15rem;
+  line-height: 1.2;
+  color: var(--tn-discret);
+}
+
+.sortie-tn-logo {
+  display: block;
+  width: min(100%, 21rem);
+  height: auto;
+  margin: 0 0 0.35rem -0.4rem;
+}
+
+.sortie-tn-corps {
+  grid-area: corps;
+  margin: 0.9rem 0 1.4rem;
+  max-width: 36rem;
+  font-family: var(--tn-texte);
+  font-weight: 500;
+  font-size: 1.06rem;
+  line-height: 1.55;
+}
+
+.sortie-tn-actions {
+  grid-area: actions;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.25rem;
+}
+
+/* Le bouton du jeu : jaune, cerclé d'encre, l'ombre pleine dessous ;
+   appuyé, il s'enfonce. */
+.sortie-tn-bouton {
+  display: inline-block;
+  padding: 0.85rem 1.5rem;
+  border: 3px solid var(--tn-encre);
+  border-radius: 16px;
+  background: var(--tn-signal);
+  box-shadow: inset 0 -4px 0 var(--tn-signal-bord), 0 5px 0 var(--tn-encre);
+  color: var(--tn-encre);
+  font-family: var(--tn-texte);
+  font-weight: 900;
+  font-size: 1rem;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: transform 0.08s ease-out, box-shadow 0.08s ease-out;
+}
+
+.sortie-tn-bouton:hover {
+  transform: translateY(-2px);
+  box-shadow: inset 0 -4px 0 var(--tn-signal-bord), 0 7px 0 var(--tn-encre);
+}
+
+.sortie-tn-bouton:active {
+  transform: translateY(4px);
+  box-shadow: inset 0 -2px 0 var(--tn-signal-bord), 0 1px 0 var(--tn-encre);
+}
+
+.sortie-tn-bouton:focus-visible {
+  outline: 3px solid var(--tn-encre);
+  outline-offset: 4px;
+}
+
+.sortie-tn-categories {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.sortie-tn-categories li {
+  width: 0.9rem;
+  height: 0.9rem;
+  border: 2px solid var(--tn-encre);
+  border-radius: 5px;
+  background: var(--c);
+}
+
+/* Le globe salue : un rebond à l'entrée, puis un petit saut de temps en temps. */
+.sortie-tn-globe.saute img {
+  animation: sortie-tn-saut 0.7s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+
+@keyframes sortie-tn-saut {
+  0% { transform: translateY(0) scale(1, 1); }
+  25% { transform: translateY(6px) scale(1.08, 0.92); }
+  55% { transform: translateY(-22px) scale(0.96, 1.05); }
+  80% { transform: translateY(0) scale(1.04, 0.96); }
+  100% { transform: translateY(0) scale(1, 1); }
+}
+
+@keyframes sortie-tn-tourne {
+  to { transform: rotate(360deg); }
+}
+
+@media (max-width: 760px) {
+  .sortie-tn {
+    padding-top: 6rem;
+  }
+
+  .sortie-tn-carte {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "visuel"
+      "tete"
+      "corps"
+      "actions";
+    padding: 1.25rem 1.25rem 1.75rem;
+  }
+
+  .sortie-tn-visuel {
+    aspect-ratio: auto;
+    height: 7.5rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .sortie-tn-hote .sortie-tn-globe {
+    top: -6rem;
+    width: 9.5rem;
+    height: 9.5rem;
+    margin-left: -4.75rem;
+  }
+
+  .sortie-tn-hote {
+    aspect-ratio: auto;
+    align-self: start;
+    height: 7.5rem;
+  }
+
+  .sortie-tn-logo {
+    width: min(100%, 17rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sortie-tn-rayons,
+  .sortie-tn-globe.saute img {
+    animation: none;
+  }
+
+  .sortie-tn-bouton {
+    transition: none;
+  }
+}

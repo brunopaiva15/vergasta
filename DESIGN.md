@@ -298,8 +298,8 @@ Elle ne suit pas la même partition que les pages intérieures, et c'est voulu :
    de la page (« Atelier web à St-Imier ») plutôt qu'une formule de plus à
    traduire cinq fois. En bas, sur toute la largeur, **la fresque** peinte à
    la brosse (§6) ;
-2. la **bannière de sortie de Slab Lab**, en français et en anglais, après
-   celle d'Auxine, masquée (voir plus bas) ;
+2. la **carte de Trivia Nations**, « bientôt disponible », dans les cinq
+   langues, après celle d'Auxine, masquée (voir plus bas) ;
 3. **l'accroche** (`.accroche`) : la phrase qui dit ce que fait l'atelier,
    posée en très grand (jusqu'à 2,9 rem) et en Figtree 300 sur toute la
    colonne, à l'encre pleine, comme le « Construis autant de LEGO… » de
@@ -379,47 +379,42 @@ le script ne sont appelés que par les quatre pages d'accueil. Pour retirer la
 bannière, enlever le bloc `.lancement` et les deux appels de tête dans ces
 quatre pages, puis le dossier.
 
-### L'exception, bis : la sortie de Slab Lab
+### L'exception, bis : Trivia Nations, bientôt disponible
 
-Pour la sortie de Slab Lab, **le 1er décembre 2026**, une carte bleue prend
-la place de celle d'Auxine, juste sous la fresque (le bloc d'Auxine reste
-dans le HTML, masqué, juste avant). Elle n'est que sur les pages d'accueil
-française et anglaise, les deux langues du jeu, comme sa tuile dans les
-réalisations.
+La carte de Trivia Nations tient la place de celle d'Auxine, juste sous la
+fresque (le bloc d'Auxine reste dans le HTML, masqué, juste avant). Elle a
+remplacé celle de Slab Lab, sorti le 1er décembre 2026. Elle est sur les cinq
+pages d'accueil : le jeu parle les cinq langues du site.
 
 Même principe que pour Auxine, **voulu hors charte** : la carte parle la
-langue du jeu (`slablab/vitrine.css`). Le ciel tramé de la vitrine, peint
-dans un canevas avec le même algorithme et des halos posés pour une carte
-large et basse ; Silkscreen pour le titre (crème et or clair, cerclé d'encre,
-comme `.titre-pixel`), les pastilles et le bouton ; Nunito pour la phrase,
-posée sur une pièce crème, parce que du texte courant blanc sur ce bleu ne
-se lirait pas assez ; les pièces en relief du jeu, à ombre franche, jamais
-floue ; le bouton vert d'action, qui s'écrase et rebondit. Moussouris sur son
-slab (`slablab/img/mascotte.png`, 29 × 36 pixels) est agrandi six fois sans
-lissage et dépasse de la carte par le haut, comme le pot d'Auxine.
+langue du jeu (`lib/src/theme/` du dépôt smartestcountry). Une plaque blanche
+cerclée d'encre, à l'ombre pleine des boutons du jeu, jamais floue ; Rubik ;
+le jaune signal pour l'action ; les sept catégories en étiquettes, chacune
+à sa couleur. À côté, la tuile de l'icône et ses rayons, qui tournent
+lentement, et le globe, qui dépasse de la carte par le haut comme le pot
+d'Auxine. Il saute à l'entrée dans le champ, puis de temps en temps, avec une
+gerbe de confettis aux couleurs des catégories ; un clic sur lui la relance.
 
-Il tombe sur son slab à l'entrée dans le champ, et une gerbe de confettis
-carrés part de l'étiquette : sans rotation (le pixel art ne tourne pas), aux
-couleurs des postes du labo, avec quelques étincelles en croix, et qui
-clignotent au lieu de s'estomper. Il sautille toutes les cinq secondes
-environ, et un clic sur lui relance la gerbe. Les déplacements se calent sur
-la grille d'un pixel d'art.
+**Aucune date n'est annoncée** : « bientôt sur l'App Store », écrit dans le
+HTML. À la sortie, il faudra changer la pastille, la ligne de date et la
+pilule de la tuile des réalisations dans les cinq pages, l'étiquette
+`.bientot` des dix-neuf pages de `trivianations/`, et ajouter le lien de
+l'App Store.
 
-**La date est écrite dans le HTML**, « sort le 01.12.2026 » (« out Dec 1,
-2026 » en anglais, où 01.12 se lirait le 12 janvier), et se lit donc sans
-JavaScript. Le script ajoute une pastille de compte à rebours, en jours du
-calendrier du visiteur : « J-20 », « Demain », « Aujourd’hui », puis
-« Disponible », et à partir du 1er décembre la ligne de date devient « est
-disponible ». Tous ces libellés sont des attributs `data-` du bloc, pour que
-le script ne porte aucune langue. **À la sortie, il faudra ajouter les liens
-des stores** : la carte n'a encore que la vitrine et sa révélation.
+Ce qui tient : aucune requête hors du domaine (la police, le logo et le globe
+sont ceux de `trivianations/`), rien ne manque sans JavaScript, et en
+mouvement réduit rien ne bouge. Tout vit dans `sortie-trivianations/`, avec
+sa propre estampille (`?v=1`). Pour retirer la carte, enlever le bloc
+`.sortie-tn` et ses deux appels de tête dans les cinq pages, puis le dossier.
 
-Ce qui tient : aucune requête hors du domaine (les polices et la mascotte
-sont celles de `slablab/`, les étincelles viennent de `slablab/pixels.svg`),
-rien ne manque sans JavaScript, et en mouvement réduit le ciel est peint et
-le compte affiché, mais rien ne bouge. Tout vit dans `sortie-slablab/`, avec
-sa propre estampille (`?v=1`). Pour retirer la bannière, enlever le bloc
-`.sortie` et ses deux appels de tête dans les deux pages, puis le dossier.
+**Les pages de `trivianations/`** suivent la même langue : l'accueil
+(`accueil.css`), la confidentialité, les conditions et la suppression du
+compte (`styles.css`), en français à la racine et dans dix-huit dossiers de
+langue. L'arabe et le persan se lisent de droite à gauche, donc rien n'y est
+placé à gauche ou à droite en dur. Le texte de l'accueil est celui de la fiche
+App Store du jeu, les captures aussi ; le serbe et le persan, que l'App Store
+n'a pas, montrent les captures anglaises. `langue.js`, sur la seule page
+française, mène à sa langue qui arrive de l'extérieur du site.
 
 ---
 
@@ -550,7 +545,8 @@ le contour sur la tuile entière (`:has(:focus-visible)`), pas sur le seul nom.
 relevée sur son icône ou sur le `theme-color` de son site : vert pour Auxine,
 bleu roi pour Stellar Rebirth, violet pour Axolot, vert tendre pour Yamanote,
 bleu ciel pour Disque Bleu, un bleu ciel un cran plus froid pour Slab Lab
-(le ciel de son icône, jamais à côté de Disque Bleu), orange pour Mes Échéances et pour Avis Boost (un cran
+(le ciel de son icône, jamais à côté de Disque Bleu), jaune pour Trivia
+Nations (le signal du jeu), orange pour Mes Échéances et pour Avis Boost (un cran
 plus soutenu, et jamais l'un à côté de l'autre), rouge pour BDPokéCards.
 Les deux marques en noir et blanc prennent un gris froid (F. Da Silva) et un
 papier chaud (Vergasta Photo), et Custom To Lylia un dégradé violet-bleu, parce
@@ -568,13 +564,12 @@ libellé est en capitales interlettrées, y compris l'adresse : c'est une pilule
 de renvoi (§2).
 
 **Les tuiles larges** (`.projet--large`) prennent deux colonnes. Elles ne
-servent qu'à faire tomber les lignes pleines : douze projets en français, donc
-Slab Lab, Avis Boost et Disque Bleu, qui porte la presse, en large, pour quinze
-cases en cinq lignes de trois. L'anglais en liste onze, donc Disque Bleu seul en
-large, pour douze cases. L'allemand et l'italien en listent dix, donc Disque
-Bleu et Avis Boost en large, pour les mêmes douze cases. Le japonais n'en liste
-qu'un, qui prend la ligne entière plutôt que de rester dans le coin d'une
-grille vide. Sur deux colonnes, `grid-auto-flow: dense` bouche le trou qu'une
+servent qu'à faire tomber les lignes pleines : treize projets en français, donc
+Avis Boost et Disque Bleu, qui porte la presse, en large, pour quinze cases en
+cinq lignes de trois. L'anglais en liste douze, donc Slab Lab, Avis Boost et
+Disque Bleu en large, pour les mêmes quinze cases. L'allemand et l'italien en
+listent onze, donc Disque Bleu seul en large, pour douze cases. Le japonais
+en liste deux, dont Yamanote 3D en large, pour une ligne. Sur deux colonnes, `grid-auto-flow: dense` bouche le trou qu'une
 tuile large laisserait au bout d'une ligne ; l'ordre de lecture reste celui du
 HTML. **Changer le nombre de projets d'une langue veut dire recompter** : la
 règle, c'est que le nombre de cases soit un multiple de trois.
@@ -587,7 +582,7 @@ grandit pas au-delà de 3 rem : plusieurs n'existent qu'en 32 ou 48 px et
 s'amolliraient. Les photographies ou captures des projets, qui rempliraient la
 tuile comme les photos de sets chez BlockAbo, sont une étape à venir.
 
-Les douze fichiers sont servis d'ici, comme les polices et les logos de presse.
+Les treize fichiers sont servis d'ici, comme les polices et les logos de presse.
 Un appel aux serveurs des projets leur donnerait l'adresse IP de chaque
 visiteur, ce que le §2 et `privacy.html` interdisent. Ce sont les fichiers
 officiels de chaque projet, repris tels quels : le favicon du site quand il y en
@@ -646,10 +641,10 @@ n'est pas compris (l'hébergement, le nom de domaine) n'y est laissé entendre.
 Le décompte annoncé par la légende se compte langue par langue, car les
 listes ne portent pas les mêmes projets : Auxine ne figure qu'à la liste
 française, Slab Lab qu'aux listes française et anglaise (les deux langues du
-jeu). Le français compte donc douze projets, l'anglais onze, l'allemand et
-l'italien dix, et la liste japonaise ne porte que Yamanote 3D. Slab Lab ouvre
-la liste anglaise et vient juste après Auxine en français ; Avis Boost le suit,
-et ouvre la liste en allemand et en italien. Ni lui ni Stellar Rebirth ne figurent à la liste japonaise, pour la
+jeu). Trivia Nations, qui parle les cinq langues, ouvre les cinq listes, et la
+légende dit à part qu'il n'est pas encore sorti. Le français compte donc treize
+projets, l'anglais douze, l'allemand et l'italien onze, et la liste japonaise
+ne porte que Trivia Nations et Yamanote 3D. Ni lui ni Stellar Rebirth ne figurent à la liste japonaise, pour la
 même raison que les autres : ils ne s'adressent pas à ce lecteur-là.
 
 **Études `#etudes`.** Une seconde section, juste après les réalisations, pour

@@ -39,11 +39,13 @@
   <link rel="preload" href="../fonts/gabarito-700-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../fonts/figtree-400-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../fonts/jersey25-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../styles.css?v=39">
+  <link rel="stylesheet" href="../styles.css?v=40">
   <!-- La sortie d’Auxine : bannière masquée (attribut hidden sur .lancement), feuille et script débranchés. Pour la remettre, retirer hidden et rétablir les deux appels :
   <link rel="stylesheet" href="../lancement/lancement.css?v=1">
   <script src="../lancement/lancement.js?v=1" defer></script>
   -->
+  <link rel="stylesheet" href="../sortie-trivianations/sortie.css?v=1">
+  <script src="../sortie-trivianations/sortie.js?v=1" defer></script>
   <script src="../brushes.js?v=39" defer></script>
 
   <!--
@@ -242,6 +244,22 @@
         </div>
       </div>
     </aside>
+    <aside class="sortie-tn wrap" aria-labelledby="sortie-tn-titre">
+      <div class="sortie-tn-carte">
+        <div class="sortie-tn-visuel" aria-hidden="true"><div class="sortie-tn-rayons"></div></div>
+        <div class="sortie-tn-hote" aria-hidden="true"><div class="sortie-tn-globe"><img src="../trivianations/mascotte.webp" width="240" height="240" alt=""></div></div>
+        <canvas class="sortie-tn-confettis" aria-hidden="true"></canvas>
+        <div class="sortie-tn-tete">
+          <p class="sortie-tn-pastilles"><span class="sortie-tn-pastille">Nuovo gioco</span><span class="sortie-tn-pastille sombre">Presto</span></p>
+          <h2 id="sortie-tn-titre"><img class="sortie-tn-logo" src="../trivianations/logo.webp" width="720" height="278" alt="Trivia Nations"> <span class="sortie-tn-date">presto sull’App Store</span></h2>
+        </div>
+        <p class="sortie-tn-corps">Il gioco di cultura generale che abbiamo sviluppato. Sfidate in duello giocatori di tutto il mondo, cinque domande alla volta, e ogni risposta giusta fa salire il vostro paese nella classifica mondiale. Gratuito, su iPhone e iPad, in 19 lingue.</p>
+        <div class="sortie-tn-actions">
+          <a class="sortie-tn-bouton" href="../trivianations/it/">Scopri Trivia Nations</a>
+          <ul class="sortie-tn-categories" aria-hidden="true"><li style="--c:#a985ff"></li><li style="--c:#3f95ff"></li><li style="--c:#f08a3c"></li><li style="--c:#ff5c9d"></li><li style="--c:#36cfe0"></li><li style="--c:#a3d93b"></li><li style="--c:#7f86ff"></li></ul>
+        </div>
+      </div>
+    </aside>
     <section class="accroche wrap">
       <div class="opening-body">
         <p>
@@ -263,9 +281,15 @@
         <h2 id="realisations-title">Lavori</h2>
       </div>
       <div class="slab-body">
-        <p class="projets-legende">I dieci progetti oggi online. Sono tutti consultabili.</p>
+        <p class="projets-legende">I dieci progetti oggi online, e Trivia Nations, in arrivo. Sono tutti consultabili.</p>
         <ul class="projets">
-          <li class="projet projet--large" data-projet="avisboost">
+          <li class="projet" data-projet="trivianations">
+            <img class="projet-icone" src="../icone_trivianations.png" width="180" height="180" alt="">
+            <h3 class="projet-nom"><a class="projet-lien" href="../trivianations/it/">Trivia Nations</a></h3>
+            <p class="projet-genre">Gioco iOS, 2026</p>
+            <p class="projet-sorties"><span class="projet-pilule">Presto disponibile</span></p>
+          </li>
+          <li class="projet" data-projet="avisboost">
             <img class="projet-icone" src="../icone_avisboost.svg" width="104" height="104" alt="">
             <h3 class="projet-nom"><a class="projet-lien" href="https://avisboost.ch" target="_blank" rel="noopener noreferrer">Avis Boost</a></h3>
             <p class="projet-genre">Piattaforma SaaS, 2026</p>
