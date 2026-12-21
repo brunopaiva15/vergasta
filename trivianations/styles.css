@@ -1,0 +1,87 @@
+/* Pages légales de Trivia Nations : confidentialité, conditions, suppression
+   du compte, dans les dix-neuf langues du jeu.
+   Hors charte Vergasta, comme Slab Lab : elles parlent la langue du jeu
+   (lib/src/theme/palette.dart et sticker.dart du dépôt smartestcountry) :
+   fond papier, plaque blanche cerclée d'encre avec son ombre pleine, jaune
+   signal, Rubik. Rubik couvre le latin et le cyrillique ; les autres écritures
+   (arabe, persan, hindi, thaï, chinois, japonais, coréen) prennent la police
+   du système. L'arabe et le persan passent de droite à gauche : rien n'est
+   placé à gauche ou à droite en dur, tout est en propriétés logiques. */
+@font-face{font-family:"Rubik";src:url("fonts/Rubik.woff2") format("woff2");font-weight:300 900;font-display:swap}
+
+:root{
+  --paper:#f6f4ee;
+  --plate:#ffffff;
+  --ink:#131417;
+  --text:#131417;
+  --muted:#6b6c72;
+  --line:#e2dfd6;
+  --outline:#131417;
+  --signal:#ffd21f;
+  --signal-edge:#d9a900;
+  --link:#1f6fd6;
+  --font:"Rubik",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans","Noto Sans Arabic","Noto Sans Devanagari","Noto Sans Thai","Noto Sans JP","Noto Sans KR","Noto Sans SC","Noto Sans TC",sans-serif;
+  color-scheme:light dark;
+}
+@media(prefers-color-scheme:dark){
+  :root{
+    --paper:#131417;
+    --plate:#22242b;
+    --text:#f1f1ec;
+    --muted:#8e919b;
+    --line:#2e3038;
+    --outline:#000000;
+    --link:#6fb0ff;
+  }
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--text);font-family:var(--font);font-weight:400;-webkit-font-smoothing:antialiased}
+a{color:var(--link);text-underline-offset:3px}
+.wrap{width:min(820px,calc(100% - 32px));margin:auto}
+
+.nav{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:26px 0 18px}
+.brand img{display:block;height:72px;width:auto}
+.nav-right{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.back{font-size:14px;font-weight:600}
+
+/* Le choix de la langue : une pastille qui s'ouvre, sans script. */
+.langs{position:relative;font-size:14px}
+.langs summary{list-style:none;cursor:pointer;font-weight:700;background:var(--plate);border:3px solid var(--outline);border-radius:12px;padding:7px 14px;box-shadow:0 3px 0 var(--outline)}
+.langs summary::-webkit-details-marker{display:none}
+.langs summary::after{content:" ▾"}
+.langs[open] summary{transform:translateY(2px);box-shadow:0 1px 0 var(--outline)}
+.langs ul{position:absolute;inset-inline-end:0;top:calc(100% + 10px);z-index:5;margin:0;padding:8px;list-style:none;background:var(--plate);border:3px solid var(--outline);border-radius:14px;box-shadow:0 5px 0 var(--outline);min-width:210px;max-height:70vh;overflow:auto}
+.langs li a,.langs li span{display:block;padding:8px 12px;border-radius:8px;color:var(--text);text-decoration:none}
+.langs li a:hover,.langs li a:focus-visible{background:var(--signal);color:#131417}
+.langs li span{font-weight:700;background:var(--line)}
+
+/* La plaque : blanche, cerclée d'encre, avec l'ombre pleine des boutons du jeu. */
+.legal{background:var(--plate);border:3px solid var(--outline);border-radius:22px;box-shadow:0 8px 0 var(--outline);padding:46px 54px;margin:14px 0 60px}
+.legal h1{font-weight:900;font-size:38px;line-height:1.12;letter-spacing:-.4px;margin:0 0 12px}
+.legal h2{font-weight:800;font-size:23px;line-height:1.25;margin:0 0 12px}
+.updated{display:inline-block;color:#131417;background:var(--signal);border:2px solid var(--signal-edge);border-radius:999px;padding:3px 12px;font-size:13px;font-weight:700;margin:0 0 36px}
+.legal section{padding:24px 0;border-top:2px solid var(--line)}
+.legal p,.legal li{line-height:1.7}
+.legal ul,.legal ol{padding-inline-start:24px}
+.legal li{margin:4px 0}
+.legal li::marker{color:var(--muted);font-weight:700}
+.legal strong{font-weight:700}
+.note{background:var(--paper);border-inline-start:6px solid var(--signal);border-radius:10px;padding:14px 18px}
+.legal-nav{display:flex;gap:18px;flex-wrap:wrap;padding-top:26px;border-top:2px solid var(--line);font-size:14px;font-weight:600}
+.legal-nav span{color:var(--muted)}
+
+.footer{padding:0 0 45px;color:var(--muted);font-size:13px;text-align:center}
+
+/* Les écritures sans majuscules ni Rubik : un interligne un peu plus large. */
+:lang(ar) .legal p,:lang(fa) .legal p,:lang(hi) .legal p,:lang(th) .legal p,
+:lang(ar) .legal li,:lang(fa) .legal li,:lang(hi) .legal li,:lang(th) .legal li{line-height:1.9}
+:lang(ja) .legal h1,:lang(ko) .legal h1,:lang(zh) .legal h1,
+:lang(ar) .legal h1,:lang(fa) .legal h1,:lang(hi) .legal h1,:lang(th) .legal h1{letter-spacing:0}
+
+@media(max-width:650px){
+  .legal{padding:30px 22px;border-radius:18px;box-shadow:0 6px 0 var(--outline)}
+  .legal h1{font-size:27px;letter-spacing:0;overflow-wrap:anywhere}
+  .brand img{height:58px}
+  .nav{align-items:flex-start;flex-direction:column;gap:14px}
+  .langs ul{inset-inline-end:auto;inset-inline-start:0}
+}
