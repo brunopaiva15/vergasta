@@ -22,11 +22,21 @@
 .bientot{display:inline-block;margin:28px 0 0;padding:12px 24px;background:var(--signal);color:#131417;border:3px solid #131417;border-radius:999px;font-weight:800;font-size:20px;line-height:1.25}
 .hero-note{margin:14px 0 0;font-weight:600;color:#131417}
 
-/* Les captures montent sur les rayons. */
+/* Les captures montent sur les rayons. Sur un grand écran, les six tiennent
+   côte à côte et rien ne défile ; en dessous, la bande glisse librement, sans
+   aimantation : elle ramenait la bande ailleurs que là où on l'avait laissée. */
 .captures{margin-top:-210px;position:relative;z-index:2}
-.captures ul{display:flex;gap:20px;margin:0;padding:6px max(20px,calc((100% - 1080px)/2)) 26px;list-style:none;overflow-x:auto;scroll-snap-type:x proximity;scroll-padding-inline:max(20px,calc((100% - 1080px)/2));scrollbar-width:thin}
-.captures li{flex:0 0 auto;scroll-snap-align:start}
-.captures img{display:block;width:clamp(210px,24vw,255px);height:auto;border:3px solid var(--outline);border-radius:26px;box-shadow:0 6px 0 var(--outline)}
+.captures ul{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px;width:min(1320px,calc(100% - 40px));margin:0 auto;padding:6px 0 26px;list-style:none}
+.captures img{display:block;width:100%;height:auto;border:3px solid var(--outline);border-radius:22px;box-shadow:0 6px 0 var(--outline)}
+@media(max-width:1000px){
+  .captures ul{display:flex;gap:18px;width:auto;margin:0;padding:6px 20px 26px;overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch}
+  .captures li{flex:0 0 auto;width:clamp(210px,30vw,255px)}
+  .captures img{border-radius:26px}
+}
+@media(max-width:1000px) and (hover:none){
+  .captures ul{scrollbar-width:none}
+  .captures ul::-webkit-scrollbar{display:none}
+}
 .captures ul:focus-visible{outline:4px solid var(--signal);outline-offset:-4px}
 
 .regle{max-width:40ch;margin:54px auto 60px;text-align:center;font-size:clamp(21px,2.9vw,30px);font-weight:700;line-height:1.4;text-wrap:pretty}
