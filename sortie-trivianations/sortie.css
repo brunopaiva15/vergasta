@@ -1,5 +1,5 @@
 /* --------------------------------------------------------------------------
-   Trivia Nations, bientôt disponible
+   La sortie de Trivia Nations
 
    Comme la sortie de Slab Lab avant elle, une exception voulue à DESIGN.md :
    la carte parle la langue du jeu (lib/src/theme/ du dépôt smartestcountry,
@@ -212,6 +212,20 @@
 }
 
 .sortie-tn-bouton:focus-visible {
+  outline: 3px solid var(--tn-encre);
+  outline-offset: 4px;
+}
+
+.sortie-tn-lien {
+  color: var(--tn-encre);
+  font-family: var(--tn-texte);
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.25em;
+}
+
+.sortie-tn-lien:focus-visible {
   outline: 3px solid var(--tn-encre);
   outline-offset: 4px;
 }

@@ -298,7 +298,7 @@ Elle ne suit pas la même partition que les pages intérieures, et c'est voulu :
    de la page (« Atelier web à St-Imier ») plutôt qu'une formule de plus à
    traduire cinq fois. En bas, sur toute la largeur, **la fresque** peinte à
    la brosse (§6) ;
-2. la **carte de Trivia Nations**, « bientôt disponible », dans les cinq
+2. la **carte de Trivia Nations**, à sa sortie, dans les cinq
    langues, après celle d'Auxine, masquée (voir plus bas) ;
 3. **l'accroche** (`.accroche`) : la phrase qui dit ce que fait l'atelier,
    posée en très grand (jusqu'à 2,9 rem) et en Figtree 300 sur toute la
@@ -379,7 +379,7 @@ le script ne sont appelés que par les quatre pages d'accueil. Pour retirer la
 bannière, enlever le bloc `.lancement` et les deux appels de tête dans ces
 quatre pages, puis le dossier.
 
-### L'exception, bis : Trivia Nations, bientôt disponible
+### L'exception, bis : la sortie de Trivia Nations
 
 La carte de Trivia Nations tient la place de celle d'Auxine, juste sous la
 fresque (le bloc d'Auxine reste dans le HTML, masqué, juste avant). Elle a
@@ -395,11 +395,11 @@ lentement, et le globe, qui dépasse de la carte par le haut comme le pot
 d'Auxine. Il saute à l'entrée dans le champ, puis de temps en temps, avec une
 gerbe de confettis aux couleurs des catégories ; un clic sur lui la relance.
 
-**Aucune date n'est annoncée** : « bientôt sur l'App Store », écrit dans le
-HTML. À la sortie, il faudra changer la pastille, la ligne de date et la
-pilule de la tuile des réalisations dans les cinq pages, l'étiquette
-`.bientot` des dix-neuf pages de `trivianations/`, et ajouter le lien de
-l'App Store.
+Le jeu est sorti sur l'App Store **le 22 décembre 2026**. La carte porte donc
+le lien de l'App Store sur son bouton et la page du jeu en lien simple. Ce lien
+est sans pays (`apps.apple.com/app/id6850236005`) : Apple mène chacun à sa
+boutique. Le même bouton est deux fois sur l'accueil du jeu, en haut et sous
+le texte, dans les dix-neuf langues.
 
 Ce qui tient : aucune requête hors du domaine (la police, le logo et le globe
 sont ceux de `trivianations/`), rien ne manque sans JavaScript, et en
@@ -641,8 +641,8 @@ n'est pas compris (l'hébergement, le nom de domaine) n'y est laissé entendre.
 Le décompte annoncé par la légende se compte langue par langue, car les
 listes ne portent pas les mêmes projets : Auxine ne figure qu'à la liste
 française, Slab Lab qu'aux listes française et anglaise (les deux langues du
-jeu). Trivia Nations, qui parle les cinq langues, ouvre les cinq listes, et la
-légende dit à part qu'il n'est pas encore sorti. Le français compte donc treize
+jeu). Trivia Nations, qui parle les cinq langues, ouvre les cinq listes.
+Le français compte donc treize
 projets, l'anglais douze, l'allemand et l'italien onze, et la liste japonaise
 ne porte que Trivia Nations et Yamanote 3D. Ni lui ni Stellar Rebirth ne figurent à la liste japonaise, pour la
 même raison que les autres : ils ne s'adressent pas à ce lecteur-là.
